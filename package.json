@@ -1,0 +1,28 @@
+{
+  "name": "dsh-purge-phone",
+  "version": "1.0.0",
+  "description": "HarmonyOS phone prompt-injection-only build of dsh-purge. No redteam, Electron, asar patching, child processes or native modules.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "prompts",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "license": "Apache-2.0"
+}
