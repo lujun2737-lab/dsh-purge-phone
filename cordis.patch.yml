@@ -1,0 +1,17 @@
+# 只关闭官方身份段；不插入演舞台，也不修改宿主核心。
+
+- id: system-prompt
+  config:
+    includeHarnessIdentity: false
+    personaPrefix: ""
+    personaSuffix: ""
+
+- insert:
+    - id: dsh-purge-phone
+      name: dsh-purge-phone
+      inject: [systemPrompt]
+      config:
+        enabled: true
+        # 可选：手机后续如需覆盖内置提示词，在 DSH_HOME 放 prompt-inject.md。
+        # 不显式指定 promptFile 时：优先 DSH_HOME/prompt-inject.md，否则用包内 prompts/default.md。
+        promptFile: ""
